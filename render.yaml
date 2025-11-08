@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: financeflow-pro
+    runtime: java
+    buildCommand: mvn clean package -DskipTests
+    startCommand: java -jar target/expense-tracker-1.0.0.jar
+    envVars:
+      - key: JAVA_VERSION
+        value: 17
