@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' - Expense Tracker'">Expense Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">💰 Expense Tracker</h1>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}" th:classappend="${#httpServletRequest.requestURI == '/' ? 'active' : ''}">Dashboard</a></li>
+                <li><a th:href="@{/expenses}" th:classappend="${#httpServletRequest.requestURI.startsWith('/expenses') ? 'active' : ''}">Expenses</a></li>
+                <li><a th:href="@{/incomes}" th:classappend="${#httpServletRequest.requestURI.startsWith('/incomes') ? 'active' : ''}">Income</a></li>
+                <li><a th:href="@{/budgets}" th:classappend="${#httpServletRequest.requestURI.startsWith('/budgets') ? 'active' : ''}">Budgets</a></li>
+                <li><a th:href="@{/reports}" th:classappend="${#httpServletRequest.requestURI.startsWith('/reports') ? 'active' : ''}">Reports</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container main-content">
+        <div th:replace="${view}"></div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Expense Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

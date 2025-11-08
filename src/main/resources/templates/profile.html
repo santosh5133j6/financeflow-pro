@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - FinanceFlow Pro</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="brand-icon">💎</span>
+                <h1 class="logo">FinanceFlow Pro</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">Dashboard</a></li>
+                <li><a th:href="@{/expenses}">Expenses</a></li>
+                <li><a th:href="@{/incomes}">Income</a></li>
+                <li><a th:href="@{/budgets}">Budgets</a></li>
+                <li><a th:href="@{/reports}">Reports</a></li>
+                <li><a th:href="@{/profile}" class="active">Profile</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="get" style="display: inline;">
+                        <button type="submit" class="btn-logout">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container main-content">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <span class="avatar-icon" th:text="${user.fullName != null ? #strings.substring(user.fullName, 0, 1) : #strings.substring(user.username, 0, 1)}">U</span>
+            </div>
+            <div class="profile-info">
+                <h2 th:text="${user.fullName != null ? user.fullName : user.username}">User Name</h2>
+                <p class="profile-username">@<span th:text="${user.username}">username</span></p>
+                <p class="profile-joined">Member since <span th:text="${#temporals.format(user.createdAt, 'MMMM yyyy')}">October 2025</span></p>
+            </div>
+        </div>
+        
+        <div class="profile-stats">
+            <div class="stat-card">
+                <span class="stat-icon">💰</span>
+                <div>
+                    <h3 th:text="${expenseCount}">0</h3>
+                    <p>Total Expenses</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">📈</span>
+                <div>
+                    <h3 th:text="${incomeCount}">0</h3>
+                    <p>Income Records</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🎯</span>
+                <div>
+                    <h3 th:text="${budgetCount}">0</h3>
+                    <p>Active Budgets</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="profile-financial-summary">
+            <h3>Current Month Financial Summary</h3>
+            <div class="financial-cards">
+                <div class="financial-card expenses-card">
+                    <div class="financial-label">💸 Monthly Expenses</div>
+                    <div class="financial-amount" th:text="'₹' + ${#numbers.formatDecimal(monthlyExpenses, 1, 2)}">₹0.00</div>
+                </div>
+                <div class="financial-card income-card">
+                    <div class="financial-label">💰 Monthly Income</div>
+                    <div class="financial-amount" th:text="'₹' + ${#numbers.formatDecimal(monthlyIncome, 1, 2)}">₹0.00</div>
+                </div>
+                <div class="financial-card balance-card" th:classappend="${monthlyBalance >= 0} ? 'positive' : 'negative'">
+                    <div class="financial-label">💎 Balance</div>
+                    <div class="financial-amount" th:text="'₹' + ${#numbers.formatDecimal(monthlyBalance, 1, 2)}">₹0.00</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>Profile Information</h3>
+            </div>
+            <div class="card-body">
+                <div th:if="${success}" class="alert alert-success">
+                    ✓ <span th:text="${success}">Success message</span>
+                </div>
+                
+                <form th:action="@{/profile/update}" method="post" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" th:value="${user.username}" disabled>
+                            <small class="form-hint">Username cannot be changed</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" th:value="${user.email}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" th:value="${user.fullName}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" th:value="${user.phone}">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FinanceFlow Pro. Empowering your financial journey.</p>
+        </div>
+    </footer>
+</body>
+</html>

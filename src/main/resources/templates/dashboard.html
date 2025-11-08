@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FinanceFlow Pro</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">� FinanceFlow Pro</h1>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}" class="active">Dashboard</a></li>
+                <li><a th:href="@{/expenses}">Expenses</a></li>
+                <li><a th:href="@{/incomes}">Income</a></li>
+                <li><a th:href="@{/budgets}">Budgets</a></li>
+                <li><a th:href="@{/reports}">Reports</a></li>
+                <li><a th:href="@{/profile}" class="profile-link">👤 Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container main-content">
+        <h2>Dashboard</h2>
+        <p class="subtitle" th:text="${summary.currentMonth} + ' ' + ${summary.currentYear}">Current Month</p>
+        
+        <div class="summary-grid">
+            <div class="card summary-card income">
+                <div class="card-header">
+                    <h3>Monthly Income</h3>
+                    <span class="icon">💵</span>
+                </div>
+                <div class="card-body">
+                    <p class="amount" th:text="'₹' + ${#numbers.formatDecimal(summary.monthlyIncome, 0, 2)}">₹0.00</p>
+                </div>
+            </div>
+            
+            <div class="card summary-card expense">
+                <div class="card-header">
+                    <h3>Monthly Expenses</h3>
+                    <span class="icon">💸</span>
+                </div>
+                <div class="card-body">
+                    <p class="amount" th:text="'₹' + ${#numbers.formatDecimal(summary.monthlyExpenses, 0, 2)}">₹0.00</p>
+                </div>
+            </div>
+            
+            <div class="card summary-card balance" th:classappend="${summary.balance >= 0 ? 'positive' : 'negative'}">
+                <div class="card-header">
+                    <h3>Balance</h3>
+                    <span class="icon">💰</span>
+                </div>
+                <div class="card-body">
+                    <p class="amount" th:text="'₹' + ${#numbers.formatDecimal(summary.balance, 0, 2)}">₹0.00</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="budget-overview">
+            <h3>Budget Overview</h3>
+            <div class="budget-grid">
+                <div class="budget-item" th:each="entry : ${summary.categoryData}">
+                    <div class="budget-header">
+                        <span class="category-name" th:text="${entry.key}">Category</span>
+                        <span class="budget-amount" th:text="'₹' + ${#numbers.formatDecimal(entry.value.spent, 0, 2)} + ' / ₹' + ${#numbers.formatDecimal(entry.value.budget, 0, 2)}">₹0 / ₹0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" 
+                             th:style="'width: ' + ${entry.value.percentage} + '%'"
+                             th:classappend="${entry.value.percentage >= 90 ? 'danger' : (entry.value.percentage >= 75 ? 'warning' : 'success')}">
+                        </div>
+                    </div>
+                    <p class="budget-info" th:if="${entry.value.budget > 0}">
+                        <span th:text="${#numbers.formatDecimal(entry.value.percentage, 0, 1)} + '% used'">0% used</span>
+                        <span th:text="'₹' + ${#numbers.formatDecimal(entry.value.remaining, 0, 2)} + ' remaining'">₹0 remaining</span>
+                    </p>
+                    <p class="budget-info" th:unless="${entry.value.budget > 0}">No budget set</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recent-expenses">
+            <h3>Recent Expenses</h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="expense : ${recentExpenses}">
+                            <td th:text="${#temporals.format(expense.date, 'MMM dd, yyyy')}">Jan 01, 2025</td>
+                            <td><span class="badge" th:text="${expense.category}">Category</span></td>
+                            <td th:text="${expense.description}">Description</td>
+                            <td class="amount-cell" th:text="'₹' + ${#numbers.formatDecimal(expense.amount, 0, 2)}">₹0.00</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(recentExpenses)}">
+                            <td colspan="4" class="text-center">No expenses recorded yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FinanceFlow Pro. Empowering your financial journey.</p>
+        </div>
+    </footer>
+</body>
+</html>

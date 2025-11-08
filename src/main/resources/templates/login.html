@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FinanceFlow Pro</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="brand-section">
+                <div class="logo-circle">
+                    <span class="logo-icon">💎</span>
+                </div>
+                <h1 class="brand-name">FinanceFlow Pro</h1>
+                <p class="brand-tagline">Take control of your financial future</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">✨</span>
+                        <div>
+                            <h3>Smart Budgeting</h3>
+                            <p>Track expenses with intelligent category management</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <div>
+                            <h3>Visual Insights</h3>
+                            <p>Beautiful charts and reports at your fingertips</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🔒</span>
+                        <div>
+                            <h3>Secure & Private</h3>
+                            <p>Your financial data is protected</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <h2 class="form-title">Welcome Back!</h2>
+                <p class="form-subtitle">Sign in to continue to your account</p>
+                
+                <div th:if="${param.registered}" class="alert alert-success">
+                    ✓ Registration successful! Please login.
+                </div>
+                
+                <div th:if="${param.error}" class="alert alert-error">
+                    ✗ Invalid username or password
+                </div>
+                
+                <div th:if="${param.logout}" class="alert alert-info">
+                    ℹ You have been logged out successfully
+                </div>
+                
+                <form th:action="@{/login}" method="post" class="auth-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="username" name="username" required autofocus>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">🔑</span>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Don't have an account? <a th:href="@{/register}" class="link">Create one now</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

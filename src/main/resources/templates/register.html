@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FinanceFlow Pro</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="brand-section">
+                <div class="logo-circle">
+                    <span class="logo-icon">💎</span>
+                </div>
+                <h1 class="brand-name">FinanceFlow Pro</h1>
+                <p class="brand-tagline">Start your journey to financial freedom</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">🚀</span>
+                        <div>
+                            <h3>Get Started Free</h3>
+                            <p>No credit card required</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💰</span>
+                        <div>
+                            <h3>Track Everything</h3>
+                            <p>Income, expenses, and budgets in one place</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📈</span>
+                        <div>
+                            <h3>Grow Your Wealth</h3>
+                            <p>Make smarter financial decisions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <h2 class="form-title">Create Account</h2>
+                <p class="form-subtitle">Join thousands managing their finances</p>
+                
+                <div th:if="${error}" class="alert alert-error">
+                    ✗ <span th:text="${error}">Error message</span>
+                </div>
+                
+                <form th:action="@{/register}" th:object="${user}" method="post" class="auth-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="username" th:field="*{username}" required autofocus>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" id="email" th:field="*{email}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">📝</span>
+                            <input type="text" id="fullName" th:field="*{fullName}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-with-icon">
+                            <span class="input-icon">🔑</span>
+                            <input type="password" id="password" th:field="*{password}" required minlength="6">
+                        </div>
+                        <small class="form-hint">At least 6 characters</small>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a th:href="@{/login}" class="link">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

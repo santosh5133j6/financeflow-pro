@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - FinanceFlow Pro</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">� FinanceFlow Pro</h1>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">Dashboard</a></li>
+                <li><a th:href="@{/expenses}">Expenses</a></li>
+                <li><a th:href="@{/incomes}">Income</a></li>
+                <li><a th:href="@{/budgets}">Budgets</a></li>
+                <li><a th:href="@{/reports}" class="active">Reports</a></li>
+                <li><a th:href="@{/profile}" class="profile-link">👤 Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container main-content">
+        <h2>Monthly Reports</h2>
+        <p class="subtitle" th:text="${currentMonth} + ' ' + ${currentYear}">Current Month</p>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>Category Breakdown</h3>
+            </div>
+            <div class="card-body">
+                <div class="summary-stat">
+                    <h4>Total Monthly Expenses</h4>
+                    <p class="stat-value" th:text="'₹' + ${#numbers.formatDecimal(monthlyTotal, 0, 2)}">₹0.00</p>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="entry : ${categoryTotals}" th:if="${entry.value > 0}">
+                                <td><span class="badge" th:text="${entry.key}">Category</span></td>
+                                <td class="amount-cell" th:text="'₹' + ${#numbers.formatDecimal(entry.value, 0, 2)}">₹0.00</td>
+                                <td>
+                                    <div class="percentage-bar">
+                                        <div class="percentage-fill" 
+                                             th:style="'width: ' + ${(entry.value / monthlyTotal) * 100} + '%'">
+                                        </div>
+                                        <span class="percentage-text" th:text="${#numbers.formatDecimal((entry.value / monthlyTotal) * 100, 0, 1)} + '%'">0%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${monthlyTotal == 0}">
+                                <td colspan="3" class="text-center">No expenses for this month</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="reports-grid">
+            <div class="card" th:each="entry : ${categoryTotals}" th:if="${entry.value > 0}">
+                <div class="card-header">
+                    <h4 th:text="${entry.key}">Category</h4>
+                </div>
+                <div class="card-body">
+                    <p class="category-total" th:text="'₹' + ${#numbers.formatDecimal(entry.value, 0, 2)}">₹0.00</p>
+                    <p class="category-percentage" th:text="${#numbers.formatDecimal((entry.value / monthlyTotal) * 100, 0, 1)} + '% of total'">0% of total</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FinanceFlow Pro. Empowering your financial journey.</p>
+        </div>
+    </footer>
+</body>
+</html>

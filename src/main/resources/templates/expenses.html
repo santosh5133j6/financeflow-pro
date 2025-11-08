@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses - FinanceFlow Pro</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">� FinanceFlow Pro</h1>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">Dashboard</a></li>
+                <li><a th:href="@{/expenses}" class="active">Expenses</a></li>
+                <li><a th:href="@{/incomes}">Income</a></li>
+                <li><a th:href="@{/budgets}">Budgets</a></li>
+                <li><a th:href="@{/reports}">Reports</a></li>
+                <li><a th:href="@{/profile}" class="profile-link">👤 Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container main-content">
+        <h2>Manage Expenses</h2>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>Add New Expense</h3>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/expenses/add}" th:object="${expense}" method="post" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount">Amount ($)</label>
+                            <input type="number" id="amount" th:field="*{amount}" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" th:field="*{category}" required>
+                                <option value="">Select Category</option>
+                                <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}">Category</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" th:field="*{date}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" th:field="*{description}" placeholder="Enter description">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Add Expense</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h3>All Expenses</h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="exp : ${expenses}">
+                                <td th:text="${#temporals.format(exp.date, 'MMM dd, yyyy')}">Jan 01, 2025</td>
+                                <td><span class="badge" th:text="${exp.category}">Category</span></td>
+                                <td th:text="${exp.description}">Description</td>
+                                <td class="amount-cell" th:text="'₹' + ${#numbers.formatDecimal(exp.amount, 0, 2)}">₹0.00</td>
+                                <td>
+                                    <a th:href="@{/expenses/delete/{id}(id=${exp.id})}" class="btn btn-danger btn-sm">Delete</a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(expenses)}">
+                                <td colspan="5" class="text-center">No expenses recorded yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FinanceFlow Pro. Empowering your financial journey.</p>
+        </div>
+    </footer>
+</body>
+</html>
